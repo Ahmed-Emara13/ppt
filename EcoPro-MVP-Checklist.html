@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EcoPro MVP launch plan</title>
+<meta name="claude:search" content="An interactive three-week launch checklist for the EcoPro cloud ERP minimum viable product, covering the technical and commercial work needed to win and onboard the first 30 clients. Enter a start date and weekend and every task's from and to dates update; tick tasks done, change who is responsible and filter by team, track or status. Shows a checklist by week, a Gantt-style timeline and a workload view per team, like a project plan or launch tracker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0C121C);--panel:light-dark(#F3F6F9,#141C29);--ink:light-dark(#16202C,#EEF3F8);--mut:light-dark(#5F6F82,#9DABBE);
+--line:light-dark(#DCE3EA,#26324A);--acc:light-dark(#0E9F86,#46E0C2);--acc-ink:light-dark(#0B6B5A,#46E0C2);--tint:light-dark(#E3F7F2,#0F2E2B);
+--hero:light-dark(#0E3B47,#112F3B);
+--tech:light-dark(#00b894,#00a888);--com:light-dark(#257de0,#338ced);--lead:light-dark(#f47230,#e76624);
+--crit:#dc3c3d;--crit-ink:light-dark(#A3221F,#FF8F8F);--warn:#fbb315;--warn-ink:light-dark(#7A5200,#FFD27A);
+--disp:"Archivo","Arial Narrow",Arial,sans-serif;--body:"Atkinson Hyperlegible","Segoe UI",system-ui,-apple-system,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--body);overflow-x:clip}
+p{margin:0}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* hero */
+.hero{background:var(--hero);color:#EFFCF9}
+.hero :focus-visible{outline-color:#46E0C2}
+.mark{font:800 16px/1 var(--disp);font-stretch:115%;color:#46E0C2;margin-bottom:14px}
+h1{font:800 clamp(34px,5.4vw,52px)/1.05 var(--disp);font-stretch:108%;margin:0}
+.lede{max-width:58ch;margin-top:12px;color:rgba(239,252,249,.8);font-size:17px}
+.goal{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:16px;font-weight:700}
+.goal span{background:rgba(70,224,194,.16);color:#BFF5EA;border-radius:999px;padding:4px 12px}
+.goal i{font-style:normal;color:rgba(239,252,249,.6)}
+.top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px 48px;align-items:end}
+@media(max-width:880px){.top{grid-template-columns:minmax(0,1fr)}}
+.ctl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:480px){.ctl{grid-template-columns:minmax(0,1fr)}}
+.ctl label,.ctl .lbl{display:grid;gap:6px;font-size:14px;font-weight:700;color:rgba(239,252,249,.82)}
+.ctl .full{grid-column:1/-1}
+.hero input,.hero select,.hero button{font:16px var(--body);min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid rgba(239,252,249,.3);background:rgba(255,255,255,.08);color:#EFFCF9;color-scheme:dark;width:100%}
+.hero select option{background:#0E3B47;color:#EFFCF9}
+.hero button{cursor:pointer;width:auto;font-weight:700}
+.hero button:hover{background:rgba(255,255,255,.16)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row input{flex:1 1 160px;width:auto}
+.hint{font-size:14px;color:#FFD27A;font-weight:400;min-height:0}
+.hchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.hero .hchip{min-height:36px;padding:4px 10px;font-size:14px;border-radius:999px}
+.none{font-size:14px;font-weight:400;color:rgba(239,252,249,.6)}
+.weeks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:32px}
+@media(max-width:760px){.weeks{grid-template-columns:minmax(0,1fr)}}
+.wk{background:rgba(255,255,255,.06);border-radius:16px;padding:18px 20px;display:grid;gap:6px;align-content:start}
+.wk.cur{background:rgba(70,224,194,.13);box-shadow:inset 0 0 0 2px #46E0C2}
+.wn{font-size:14px;font-weight:700;color:#46E0C2}
+.wk h2{font:800 26px/1.1 var(--disp);font-stretch:105%;margin:0}
+.dt{font-weight:700;font-size:16px}
+.fo{color:rgba(239,252,249,.78);font-size:15px}
+.meter{height:8px;border-radius:4px;background:rgba(239,252,249,.16);overflow:hidden;margin-top:8px}
+.meter i{display:block;height:100%;background:#46E0C2;border-radius:4px}
+.gt{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:14px;color:rgba(239,252,249,.8)}
+
+/* figures */
+.figs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px;border-bottom:1px solid var(--line)}
+@media(max-width:900px){.figs{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
+.fig b{display:block;font:800 clamp(26px,2.8vw,40px)/1.05 var(--disp);font-stretch:105%;white-space:nowrap}
+.fig span{display:block;color:var(--mut);font-size:14px;margin-top:4px}
+.fig.bad b{color:var(--crit-ink)}
+.fig .m2{height:6px;border-radius:3px;background:var(--line);margin-top:10px;overflow:hidden}
+.fig .m2 i{display:block;height:100%;background:var(--acc)}
+
+/* toolbar */
+.tools{background:var(--bg);border-bottom:1px solid var(--line);padding-block:12px}
+@media(min-width:900px){.tools{position:sticky;top:0;z-index:5}}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tab{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:10px;color:var(--ink);text-decoration:none;font-weight:700}
+.tab[aria-current=page]{background:var(--ink);color:var(--bg)}
+.tab:not([aria-current=page]):hover{background:var(--panel)}
+.tbar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+.flt{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.flt input,.flt select,.btn{font:16px var(--body);min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.flt input{flex:1 1 220px}
+.btn{cursor:pointer;font-weight:700;font-size:15px}
+.btn:hover{background:var(--panel)}
+.chip{display:inline-flex;align-items:center;gap:8px}
+.chip::before{content:"";width:12px;height:12px;border-radius:3px;background:var(--c)}
+.chip[aria-pressed=false]{color:var(--mut);text-decoration:line-through}
+.chip[aria-pressed=false]::before{background:transparent;box-shadow:inset 0 0 0 2px var(--c)}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.count{font-size:14px;color:var(--mut)}
+#msg{font-size:14px;color:var(--acc-ink);font-weight:700}
+
+/* checklist */
+main{padding-top:8px}
+.wsec{margin-top:28px}
+.wsec>header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+.wsec h2{font:800 clamp(24px,3vw,32px)/1.1 var(--disp);font-stretch:105%;margin:0}
+.wsec header p{color:var(--mut);font-size:15px}
+.tasks{list-style:none;margin:0;padding:0}
+.task{display:grid;grid-template-columns:44px minmax(0,1fr) 210px 230px;gap:6px 18px;padding:14px 8px;border-bottom:1px solid var(--line);align-items:start}
+@media(max-width:900px){.task{grid-template-columns:44px minmax(0,1fr)}.who,.when{grid-column:2}}
+.task.gate{background:var(--tint);border-radius:12px;border-bottom-color:transparent;margin-block:6px}
+.chk{display:grid;place-items:center;width:44px;height:44px;cursor:pointer;margin-top:-8px}
+.chk input{width:24px;height:24px;accent-color:var(--acc);cursor:pointer;margin:0}
+.tt{font-weight:700;font-size:17px;line-height:1.35}
+.task.done .tt{text-decoration:line-through;color:var(--mut)}
+.tid{font-weight:700;font-size:13px;color:var(--mut);margin-right:8px;font-variant-numeric:tabular-nums}
+.dw{color:var(--mut);font-size:15px;margin-top:2px;max-width:70ch}
+.trk{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:var(--mut);margin-top:6px}
+.trk::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--c)}
+.who select{width:100%;font:16px var(--body);min-height:44px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.sup{font-size:13px;color:var(--mut);margin-top:5px}
+.dates{font-weight:700}
+.dur{font-size:14px;color:var(--mut)}
+.badge{display:inline-flex;gap:6px;align-items:center;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;margin-top:6px}
+.b-over{background:color-mix(in srgb,var(--crit) 15%,transparent);color:var(--crit-ink)}
+.b-now{background:color-mix(in srgb,var(--warn) 22%,transparent);color:var(--warn-ink)}
+.b-done{background:var(--tint);color:var(--acc-ink)}
+.b-next{background:var(--panel);color:var(--mut)}
+.empty{padding:40px 0;color:var(--mut);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+
+/* timeline */
+.scroll{overflow-x:auto}
+.gantt{min-width:900px;margin-top:20px;--gc:minmax(220px,1.7fr) repeat(15,minmax(42px,1fr))}
+.gr{display:grid;grid-template-columns:var(--gc);min-height:44px;border-bottom:1px solid var(--line)}
+.gn{grid-column:1;grid-row:1;position:sticky;left:0;z-index:2;background:var(--bg);padding:10px 12px 10px 0;font-size:14px;font-weight:700;line-height:1.3;align-self:stretch;display:flex;align-items:center}
+.gd{grid-row:1;border-left:1px solid var(--line)}
+.gd.td{background:color-mix(in srgb,var(--acc) 12%,transparent)}
+.gh{border-bottom:0;min-height:36px}
+.gw{grid-row:1;font:800 16px/1.1 var(--disp);padding:8px 10px;border-left:2px solid var(--ink);align-self:end}
+.gh2 .gd{display:grid;justify-items:center;align-content:center;padding:6px 0;font-size:13px;color:var(--mut);line-height:1.25}
+.gh2 .gd b{color:var(--ink);font-size:14px}
+.gh2 .gd em{font-style:normal;font-weight:700;color:var(--acc-ink)}
+.gh2 .gn{color:var(--mut)}
+.bar{grid-row:1;align-self:center;height:28px;margin:0 3px;border-radius:6px;border:0;background:var(--c);color:#0C121C;font:700 13px var(--body);display:flex;align-items:center;gap:4px;padding:0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;z-index:1;cursor:default;position:relative}
+.bar.done{opacity:.38}
+.bar.over{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--crit)}
+#tip{position:fixed;z-index:20;max-width:300px;background:var(--ink);color:var(--bg);border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.4;pointer-events:none;display:grid;gap:2px}
+#tip b{font-size:15px}
+
+/* teams */
+.teams{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:16px;margin-top:24px}
+.team{background:var(--panel);border-radius:16px;padding:20px;display:grid;gap:10px;align-content:start}
+.team h3{font:800 24px/1.1 var(--disp);font-stretch:105%;margin:0}
+.tm{font-size:14px;color:var(--mut)}
+.tm strong{color:var(--crit-ink)}
+.m3{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.m3 i{display:block;height:100%;background:var(--acc)}
+.wl{display:grid;gap:4px}
+.wlr{display:grid;grid-template-columns:62px minmax(0,1fr) 24px;gap:8px;align-items:center;font-size:13px;color:var(--mut)}
+.wlb{height:12px}
+.wlb i{display:block;height:100%;border-radius:0 4px 4px 0;background:var(--ink);opacity:.75}
+.wlr b{color:var(--ink);text-align:right}
+.tl{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:0;font-size:14px}
+.tl li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:2px 8px;padding:7px 0;border-top:1px solid var(--line)}
+.tl .g{font-weight:700;text-align:center}
+.tl .over .g{color:var(--crit-ink)}.tl .now .g{color:var(--warn-ink)}.tl .done .g{color:var(--acc-ink)}
+.tl .done .nm{text-decoration:line-through;color:var(--mut)}
+.tl .d{grid-column:2;color:var(--mut);font-size:13px}
+
+footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line);margin-top:40px}
+footer p+p{margin-top:6px}
+
+@media print{
+  .hero{background:#fff;color:#000}.hero *{color:#000!important}
+  .ctl,.tools,#tip{display:none!important}
+  .wk{background:#fff;border:1px solid #999}
+  .task{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header class="hero band">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <p class="mark">EcoPro</p>
+        <h1>MVP launch plan</h1>
+        <p class="lede">Three weeks of technical and commercial work to win and onboard the first 30 clients. Pick the start date and every task's from and to dates follow.</p>
+        <p class="goal"><span>150 qualified leads</span><i aria-hidden="true">→</i><span>45 demos</span><i aria-hidden="true">→</i><span>30 clients</span></p>
+      </div>
+      <form class="ctl" id="ctl" autocomplete="off">
+        <label for="start">Start date
+          <input type="date" id="start" required>
+          <span class="hint" id="hint" aria-live="polite"></span>
+        </label>
+        <label for="we">Weekend
+          <select id="we">
+            <option value="fri-sat">Friday and Saturday</option>
+            <option value="sat-sun">Saturday and Sunday</option>
+          </select>
+        </label>
+        <div class="lbl full">
+          <label for="hol">Public holidays and days off (skipped)</label>
+          <div class="row">
+            <input type="date" id="hol">
+            <button type="button" id="addHol">Add day off</button>
+          </div>
+          <div class="hchips" id="hchips"></div>
+        </div>
+      </form>
+    </div>
+    <div class="weeks" id="weeks"></div>
+  </div>
+</header>
+
+<section class="band" style="padding-block:28px" aria-label="Progress">
+  <div class="wrap figs" id="figs" style="padding-bottom:24px"></div>
+</section>
+
+<div class="tools band" style="padding-block:12px">
+  <div class="wrap">
+    <div class="tbar">
+      <nav class="tabs" aria-label="Views">
+        <a class="tab" href="#checklist">Checklist</a>
+        <a class="tab" href="#timeline">Timeline</a>
+        <a class="tab" href="#teams">Teams</a>
+      </nav>
+      <div class="acts">
+        <button class="btn" type="button" id="copy">Copy as CSV</button>
+        <button class="btn" type="button" id="dl">Download CSV</button>
+        <button class="btn" type="button" id="pr">Print</button>
+        <button class="btn" type="button" id="reset">Clear ticks</button>
+      </div>
+    </div>
+    <div class="flt" id="flt">
+      <label class="sr" for="q">Search tasks</label>
+      <input type="search" id="q" placeholder="Search tasks">
+      <label class="sr" for="fTeam">Responsible team</label>
+      <select id="fTeam">
+        <option value="">All teams</option>
+        <option value="ceo">CEO</option>
+        <option value="coo">COO</option>
+        <option value="ops">Operations Manager</option>
+        <option value="dev">Developers team</option>
+        <option value="fun">Functional team</option>
+        <option value="sal">Sales</option>
+        <option value="pre">Presales</option>
+        <option value="mkt">Marketing</option>
+      </select>
+      <label class="sr" for="fSt">Status</label>
+      <select id="fSt">
+        <option value="">Any status</option>
+        <option value="over">Overdue</option>
+        <option value="now">Due now</option>
+        <option value="next">Upcoming</option>
+        <option value="done">Done</option>
+      </select>
+      <button class="btn chip" type="button" data-trk="tech" style="--c:var(--tech)" aria-pressed="true">Technical</button>
+      <button class="btn chip" type="button" data-trk="com" style="--c:var(--com)" aria-pressed="true">Commercial</button>
+      <button class="btn chip" type="button" data-trk="lead" style="--c:var(--lead)" aria-pressed="true">Leadership and ops</button>
+      <span class="count" id="count"></span>
+      <span id="msg" aria-live="polite"></span>
+    </div>
+  </div>
+</div>
+
+<main class="band" style="padding-top:0">
+  <div class="wrap">
+    <section id="v-checklist" class="view" aria-label="Checklist"></section>
+    <section id="v-timeline" class="view" aria-label="Timeline" hidden>
+      <div class="scroll"><div class="gantt" id="gantt"></div></div>
+    </section>
+    <section id="v-teams" class="view" aria-label="Teams" hidden></section>
+  </div>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <p>Plan days are working days. Weekends and the days off you add are skipped, so the 15 working days fill three working weeks. Each week ends with a go or no-go gate run by the CEO.</p>
+    <p>Ticks, changes of who is responsible, the start date and filters are saved in this browser only. Use Copy as CSV to share the current state.</p>
+  </div>
+</footer>
+<div id="tip" role="tooltip" hidden></div>
+
+<script>
+{
+const R={ceo:'CEO',coo:'COO',ops:'Operations Manager',dev:'Developers team',fun:'Functional team',sal:'Sales',pre:'Presales',mkt:'Marketing'};
+const RS={ceo:'CEO',coo:'COO',ops:'Ops',dev:'Dev',fun:'Func',sal:'Sales',pre:'Presales',mkt:'Mkt'};
+const TR={tech:'Technical',com:'Commercial',lead:'Leadership and ops'};
+const ST={next:['○','Upcoming'],now:['●','Due now'],over:['!','Overdue'],done:['✓','Done']};
+const WK=[
+ {n:'Get ready',f:'Platform, payments, legal and the offer',g:'Gate 1: platform ready'},
+ {n:'Ready to sell',f:'Demos, playbook, onboarding and a 3-client pilot',g:'Gate 2: ready to sell'},
+ {n:'Launch',f:'Outreach, demos, close and onboard the first 30',g:'Gate 3: MVP review'}];
+// id, track, area, responsible, support ('*' = all team leads), from day, to day, task, done when
+const RAW=[
+ ['T01','lead','Governance','ceo','coo,ops',1,1,'MVP kickoff and targets','Scope, the 30-client target, success measures and this plan agreed with every team lead.'],
+ ['T02','lead','Governance','coo','ops',1,2,'Working rhythm and tracker','Daily 15-minute stand-up, a gate review on the last day of each week, one responsible team per task, this checklist shared.'],
+ ['T03','com','Offer','ceo','sal,pre,mkt',1,2,'Ideal customer profile and target segments','3 priority segments chosen (for example trading and distribution, retail with POS, services), with company size and decision maker defined.'],
+ ['T04','com','Offer','ceo','coo,sal',2,4,'MVP offer and price list','Plans, Build-your-own prices, add-ons (users, workers, storage), monthly and yearly prices in EGP and USD signed off.'],
+ ['T05','com','Offer','ceo','coo,mkt',3,4,'Founding-customer program for the first 30','Early-adopter price lock, onboarding included, referral reward and case-study consent written on one page.'],
+ ['T06','lead','Legal and finance','coo','ceo',1,5,'Legal pack published','Terms of service, privacy policy, SLA, refund and cancellation policy approved and linked on the website and in sign-up.'],
+ ['T07','lead','Legal and finance','coo','ops',1,4,'Payment gateway merchant account','Merchant account approved for card and wallet payments, settlement bank account linked, fees known.'],
+ ['T08','lead','Legal and finance','coo','ops',2,5,'Invoicing, tax and collection process','Tax registration and e-invoice rules checked, invoice numbering set, owner named for payment follow-up and reconciliation.'],
+ ['T09','tech','Platform','dev','ops',1,3,'Capacity plan for 30 workspaces','Memory, CPU and disk per workspace measured; server sized (or a second server planned) for 30 active clients plus 30% headroom.'],
+ ['T10','tech','Platform','dev','',1,3,'Outgoing email working','Mail server set on the platform with SPF, DKIM and DMARC; login, invoice and renewal emails land in the inbox, not spam.'],
+ ['T11','tech','Security','dev','ops',2,4,'Server security hardening','Key-only SSH, fail2ban, firewall reviewed, 2-step login for admin accounts, secrets kept out of code.'],
+ ['T12','tech','Security','dev','ops',3,5,'Backup and restore drill','Nightly backups verified, one workspace restored on a test copy, restore time written down.'],
+ ['T13','tech','Platform','dev','ops',3,5,'Monitoring and alerts','Uptime checks on the main site and workspaces; disk, memory and SSL alerts sent to an on-call channel.'],
+ ['T14','tech','Billing','dev','coo,fun',4,7,'Live online payments at checkout','Payment provider enabled on the website, one real paid order and one refund tested, workspace created only after payment.'],
+ ['T15','tech','Platform','dev','ops',4,5,'Production cleaned of test data','Old test containers, test contracts and unpaid test invoices removed or cancelled; free (no billing) accounts reviewed.'],
+ ['T16','tech','Product','fun','pre,sal',2,4,'MVP app bundles per segment','Apps per plan confirmed (Sales, CRM, Invoicing, Inventory, POS, Purchase and so on) and published in the store with clear English and Arabic names.'],
+ ['T17','tech','Onboarding','fun','dev',3,7,'Starter configuration package','Egyptian chart of accounts, 14% VAT, default settings per bundle, import templates for customers, products and opening balances, AI data import guide.'],
+ ['T18','tech','Product','fun','dev',4,6,'End-to-end customer journey test (EN and AR)','Assessment, sign-up, payment, workspace, login email, first invoice and renewal tested in both languages; bugs logged.'],
+ ['T19','com','Pipeline','sal','fun',1,2,"CRM pipeline in EcoPro's own system",'Stages Lead, Qualified, Demo, Trial, Proposal, Won, Onboarded; lost reasons, activity types and team access set.'],
+ ['T20','com','Pipeline','sal','mkt',2,6,'Target list of 150 qualified leads','150 companies that match the profile, with decision maker name, phone and email, loaded in the CRM.'],
+ ['T21','com','Marketing','mkt','ceo',1,3,'Messaging and brand kit','Value proposition, 3 key messages per segment, logo and colour rules, in English and Arabic.'],
+ ['T22','com','Marketing','mkt','dev',3,6,'Website and pricing pages review','Home, pricing, Build your own, assessment and trial pages checked in English and Arabic on phone and desktop, with a clear call to action.'],
+ ['T23','lead','Support','ops','dev,fun',2,5,'Support desk ready','Ticket channel, support email and WhatsApp business number, working hours, priority levels and response times published.'],
+ ['T24','lead','Governance','ceo','*',5,5,'Gate 1: platform ready (go or no-go)','Payments, email, security, backups and monitoring signed off; every blocker has a responsible team and a date.'],
+ ['T25','com','Presales','pre','fun',4,8,'Three industry demo workspaces','Trading, retail and POS, and services demos with realistic data, a reset routine and demo logins.'],
+ ['T26','com','Presales','pre','sal,fun',6,7,'Demo script and discovery questions','30-minute demo flow per segment and a discovery checklist linked to the online business assessment.'],
+ ['T27','com','Presales','pre','sal,coo',6,8,'Proposal and quotation templates','Standard proposal, plan comparison, ROI one-pager and onboarding scope options ready to send.'],
+ ['T28','com','Pipeline','sal','pre,ceo',6,8,'Sales playbook','Qualification rules, follow-up cadence and answers to objections: price, data safety, local support, moving from Excel or another ERP.'],
+ ['T29','com','Pipeline','sal','pre,fun',8,9,'Sales training and demo dry runs','Every seller runs a full demo and a role play; pass or fail recorded.'],
+ ['T30','com','Marketing','mkt','pre',6,9,'Sales collateral','Brochure, one page per segment, price sheet and a short comparison with alternatives, in English and Arabic, for print and PDF.'],
+ ['T31','com','Marketing','mkt','dev',6,8,'Lead capture and tracking','Website forms and assessment leads flow into the CRM, campaign links tagged, website analytics installed.'],
+ ['T32','com','Marketing','mkt','pre',6,10,'Content and social launch','Company pages live, a 2-week post calendar, 3 short demo videos (60 to 90 seconds) with Arabic captions.'],
+ ['T33','lead','Customer success','coo','sal,ops',6,8,'Order-to-workspace workflow and approvals','Signed order, backend contract, workspace, invoice; who approves discounts and free (no billing) accounts.'],
+ ['T34','tech','Onboarding','fun','ops',6,9,'Customer onboarding playbook','Kickoff call, data import, setup, training and go-live checklist; target 5 working days per client.'],
+ ['T35','tech','Onboarding','fun','mkt',7,12,'Help center and training videos','15 how-to articles and short videos (login, users, invoices, inventory, POS) in English and Arabic.'],
+ ['T36','tech','Product','dev','fun',6,9,'Fix blockers from the journey test','All blocker and major bugs from the end-to-end test fixed and tested again.'],
+ ['T37','tech','Platform','dev','fun',7,9,'Load test','30 workspaces with users working at the same time simulated; page load time and memory within target.'],
+ ['T38','tech','Platform','dev','ops',8,10,'Provisioning time and failure alerts','A new workspace is ready in under 5 minutes; a failed creation alerts the team and rolls back cleanly.'],
+ ['T39','lead','Support','ops','coo,dev',6,8,'Escalation matrix and on-call rota','P1, P2 and P3 response times, when to escalate to developers and to the COO, launch-week on-call names.'],
+ ['T40','lead','Customer success','ops','sal',7,9,'Customer success routine','Check-in calls on day 3, 7 and 14, a satisfaction survey, warning signs (trial ending, unpaid invoice, no logins).'],
+ ['T41','com','Pipeline','sal','pre,fun',8,12,'Pilot with 3 friendly clients','3 clients onboarded on the real flow, feedback captured, fixes listed before the wide launch.'],
+ ['T42','com','Pipeline','sal','mkt',9,12,'Outreach wave 1: first 50 leads','Calls, WhatsApp, email and LinkedIn to 50 leads; demos booked in the CRM.'],
+ ['T43','lead','Governance','coo','ops',9,10,'KPI dashboard','Leads, demos, trials, won clients, monthly recurring revenue, onboarding days, tickets and uptime on one screen.'],
+ ['T44','lead','Governance','ceo','*',10,10,'Gate 2: ready to sell (go or no-go)','Offer, collateral, demos, onboarding and pilot feedback approved; launch date confirmed.'],
+ ['T45','com','Marketing','mkt','ceo,sal',11,13,'Launch campaign and live demo webinar','Launch announcement, a live demo session and a small paid-ads test, with leads tracked in the CRM.'],
+ ['T46','com','Presales','pre','sal',11,15,'Run demos for booked leads','45 demos held, with the outcome and next step logged after each one.'],
+ ['T47','com','Pipeline','sal','mkt',11,14,'Outreach wave 2: remaining 100 leads and referrals','All 150 leads contacted at least twice; referrals from pilot clients followed up.'],
+ ['T48','com','Pipeline','sal','ceo,coo',12,15,'Close the first 30 clients','Proposals sent, orders signed, workspaces created; 30 clients signed or in a paid trial.'],
+ ['T49','com','Presales','pre','fun',12,15,'Trial follow-up and conversion','Every trial gets a setup call in its first 2 days and a conversion call before it ends.'],
+ ['T50','tech','Onboarding','fun','pre,ops',12,15,'Onboard the first client batch','Kickoff, data import and training done; onboarding capacity planned (for example 4 clients a day).'],
+ ['T51','lead','Support','ops','dev,fun',11,15,'Launch war-room','Daily 15-minute review of tickets, onboarding status and incidents; actions assigned the same day.'],
+ ['T52','tech','Platform','dev','ops',11,15,'Launch hypercare','A developer on call, a same-day hotfix process, a daily check of backups, monitoring and disk.'],
+ ['T53','com','Marketing','mkt','sal',13,15,'Case studies from pilot clients','2 short case studies or video testimonials, each with written approval from the client.'],
+ ['T54','lead','Customer success','ops','fun,dev',13,15,'Feedback and product backlog','Client requests collected, scored and ranked for the next sprint.'],
+ ['T55','lead','Governance','ceo','*',15,15,'Gate 3: MVP review and the next 90 days','Results against targets, lessons learned, the next 90-day plan and hiring needs agreed.']];
+const T=RAW.map(([id,c,a,o,s,f,e,t,d])=>({id,c,a,o,s:s?s.split(','):[],f,e,t,d,w:Math.ceil(f/5)}));
+const WE={'fri-sat':[5,6],'sat-sun':[6,0]};
+const KEY='ecopro-mvp-plan-v1';
+const H=window.claude?.hot;
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const K=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const P=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const fd=d=>d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
+const framed=(()=>{try{return self!==top}catch(e){return true}})();
+const DEF=()=>({v:1,start:K(new Date()),we:'fri-sat',hol:[],done:{},own:{},fl:{q:'',team:'',st:'',trk:['tech','com','lead']}});
+let S=DEF(),D=[],today=K(new Date()),armed=0;
+
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const own=t=>S.own[t.id]||t.o;
+const sup=t=>t.s[0]==='*'?['*']:t.s.filter(x=>x!==own(t));
+const supText=t=>{const s=sup(t);return s[0]==='*'?'With all team leads':s.length?'With '+s.map(x=>R[x]).join(', '):''};
+
+function days(){
+  const off=WE[S.we]||WE['fri-sat'],hol=new Set(S.hol),out=[],d=P(S.start);
+  for(let g=0;out.length<15&&g<400;g++){if(!off.includes(d.getDay())&&!hol.has(K(d)))out.push(new Date(d));d.setDate(d.getDate()+1)}
+  return out;
+}
+function st(t){
+  if(S.done[t.id])return 'done';
+  if(today>K(D[t.e-1]))return 'over';
+  if(today>=K(D[t.f-1]))return 'now';
+  return 'next';
+}
+function ok(t){
+  const F=S.fl,q=F.q.trim().toLowerCase();
+  return F.trk.includes(t.c)&&(!F.team||own(t)===F.team)&&(!F.st||st(t)===F.st)&&
+    (!q||(t.id+' '+t.t+' '+t.d+' '+t.a+' '+R[own(t)]+' '+supText(t)).toLowerCase().includes(q));
+}
+const badge=s=>`<span class="badge b-${s}"><span aria-hidden="true">${ST[s][0]}</span>${ST[s][1]}</span>`;
+const span=t=>t.e>t.f?fd(D[t.f-1])+' → '+fd(D[t.e-1]):fd(D[t.f-1]);
+
+function head(){
+  $('hint').textContent=K(D[0])!==S.start?'That is a day off, so day 1 is '+fd(D[0])+'.':'';
+  $('hchips').innerHTML=S.hol.length?S.hol.map(h=>`<button type="button" class="hchip" data-rmhol="${esc(h)}" aria-label="Remove day off ${esc(fd(P(h)))}">${esc(fd(P(h)))} ×</button>`).join(''):'<span class="none">None added</span>';
+  $('weeks').innerHTML=WK.map((w,i)=>{
+    const a=D[i*5],b=D[i*5+4],ts=T.filter(t=>t.w===i+1),dn=ts.filter(t=>S.done[t.id]).length,cur=today>=K(a)&&today<=K(b);
+    return `<article class="wk${cur?' cur':''}"><p class="wn">Week ${i+1}${cur?' · this week':''}</p><h2>${w.n}</h2><p class="dt">${fd(a)} – ${fd(b)}</p><p class="fo">${w.f}</p>
+      <div class="meter" role="img" aria-label="${dn} of ${ts.length} done"><i style="width:${ts.length?dn/ts.length*100:0}%"></i></div>
+      <p class="gt"><span>${dn} of ${ts.length} done</span><span>${w.g}, ${fd(b)}</span></p></article>`;
+  }).join('');
+  const dn=T.filter(t=>S.done[t.id]).length,pct=Math.round(dn/T.length*100);
+  const ov=T.filter(t=>st(t)==='over').length,nw=T.filter(t=>st(t)==='now').length;
+  const i=D.findIndex(x=>K(x)===today);let tb,ts;
+  if(today<K(D[0])){const n=Math.round((P(K(D[0]))-P(today))/864e5);tb=n===1?'Tomorrow':'In '+n+' days';ts='Plan starts '+fd(D[0])}
+  else if(today>K(D[14])){tb='Finished';ts='Plan ended '+fd(D[14])}
+  else if(i>=0){tb='Day '+(i+1);ts='of 15 working days · week '+Math.ceil((i+1)/5)}
+  else{tb='Day off';ts='Next is day '+(D.findIndex(x=>K(x)>today)+1)}
+  $('figs').innerHTML=`<div class="fig"><b>${pct}%</b><span>${dn} of ${T.length} tasks done</span><div class="m2"><i style="width:${pct}%"></i></div></div>
+    <div class="fig"><b>${tb}</b><span>${ts}</span></div>
+    <div class="fig${ov?' bad':''}"><b>${ov}</b><span>${ov?'! ':''}Overdue tasks</span></div>
+    <div class="fig"><b>${nw}</b><span>Due now</span></div>
+    <div class="fig"><b>${fd(D[14])}</b><span>Finish date · ${D[14].getFullYear()}</span></div>`;
+  document.querySelectorAll('[data-trk]').forEach(b=>b.setAttribute('aria-pressed',S.fl.trk.includes(b.dataset.trk)));
+}
+
+function row(t){
+  const s=st(t),n=t.e-t.f+1,sp=supText(t);
+  return `<li class="task ${s}${t.t.startsWith('Gate')?' gate':''}">
+    <label class="chk"><input type="checkbox" id="c-${t.id}" data-done="${t.id}"${s==='done'?' checked':''} aria-label="Done: ${esc(t.t)}"></label>
+    <div><p class="tt"><span class="tid">${t.id}</span>${esc(t.t)}</p><p class="dw">${esc(t.d)}</p><p class="trk" style="--c:var(--${t.c})">${TR[t.c]} · ${esc(t.a)}</p></div>
+    <div class="who"><label class="sr" for="o-${t.id}">Responsible for ${t.id}</label><select id="o-${t.id}" data-own="${t.id}">${Object.keys(R).map(k=>`<option value="${k}"${k===own(t)?' selected':''}>${R[k]}</option>`).join('')}</select>
+      ${sp?`<p class="sup">${sp}</p>`:''}${S.own[t.id]?`<p class="sup">Changed from ${R[t.o]}</p>`:''}</div>
+    <div class="when"><p class="dates">${span(t)}</p><p class="dur">${n} working day${n>1?'s':''} · day ${t.f}${n>1?'–'+t.e:''}</p>${badge(s)}</div></li>`;
+}
+const emptyMsg='<p class="empty">No tasks match these filters. <button class="btn" type="button" data-clear>Clear filters</button></p>';
+
+function list(vis){
+  $('v-checklist').innerHTML=WK.map((w,i)=>{
+    const all=T.filter(t=>t.w===i+1),ts=vis.filter(t=>t.w===i+1);
+    if(!ts.length)return '';
+    return `<section class="wsec"><header><h2>Week ${i+1} · ${w.n}</h2><p>${fd(D[i*5])} – ${fd(D[i*5+4])} · ${all.filter(t=>S.done[t.id]).length} of ${all.length} done</p></header><ul class="tasks">${ts.map(row).join('')}</ul></section>`;
+  }).join('')||emptyMsg;
+}
+
+function gantt(vis){
+  const x=D.findIndex(d=>K(d)===today),dc=i=>'gd'+(i===x?' td':'');
+  let h=`<div class="gr gh"><div class="gn"></div>${WK.map((w,i)=>`<div class="gw" style="grid-column:${i*5+2}/span 5">Week ${i+1} · ${w.n}</div>`).join('')}</div>`;
+  h+=`<div class="gr gh2"><div class="gn">Task</div>${D.map((d,i)=>`<div class="${dc(i)}" style="grid-column:${i+2}"><b>${i+1}</b><span>${d.toLocaleDateString('en-GB',{weekday:'short'})}</span><span>${d.getDate()} ${d.toLocaleDateString('en-GB',{month:'short'})}</span>${i===x?'<em>Today</em>':''}</div>`).join('')}</div>`;
+  h+=vis.map(t=>{const s=st(t);return `<div class="gr"><div class="gn"><span><span class="tid">${t.id}</span>${esc(t.t)}</span></div>${D.map((d,i)=>`<div class="${dc(i)}" style="grid-column:${i+2}"></div>`).join('')}<button type="button" class="bar ${s}" data-tip="${t.id}" style="--c:var(--${t.c});grid-column:${t.f+1}/${t.e+2}" aria-label="${esc(t.t)}: ${R[own(t)]}, ${span(t)}, ${ST[s][1]}"><span aria-hidden="true">${ST[s][0]}</span>${RS[own(t)]}</button></div>`}).join('');
+  $('gantt').innerHTML=vis.length?h:emptyMsg;
+}
+
+function teams(){
+  const GM=Math.max(1,...Object.keys(R).flatMap(k=>[1,2,3].map(w=>T.filter(t=>own(t)===k&&t.w===w).length)));
+  $('v-teams').innerHTML='<div class="teams">'+Object.keys(R).map(k=>{
+    const mine=T.filter(t=>own(t)===k),sp=T.filter(t=>own(t)!==k&&(t.s[0]==='*'||t.s.includes(k)));
+    const dn=mine.filter(t=>S.done[t.id]).length,ov=mine.filter(t=>st(t)==='over').length,wl=[1,2,3].map(w=>mine.filter(t=>t.w===w).length);
+    return `<article class="team"><h3>${R[k]}</h3>
+      <p class="tm">Responsible for ${mine.length} · supports ${sp.length}${ov?` · <strong>! ${ov} overdue</strong>`:''}</p>
+      <div class="m3" role="img" aria-label="${dn} of ${mine.length} done"><i style="width:${mine.length?dn/mine.length*100:0}%"></i></div>
+      <p class="tm">${dn} of ${mine.length} done</p>
+      <div class="wl">${wl.map((n,i)=>`<div class="wlr"><span>Week ${i+1}</span><div class="wlb"><i style="width:${n/GM*100}%"></i></div><b>${n}</b></div>`).join('')}</div>
+      <ol class="tl">${mine.map(t=>{const s=st(t);return `<li class="${s}"><span class="g" title="${ST[s][1]}">${ST[s][0]}<span class="sr">${ST[s][1]}</span></span><span class="nm"><span class="tid">${t.id}</span>${esc(t.t)}</span><span class="d">${span(t)}</span></li>`}).join('')}</ol>
+      <button class="btn" type="button" data-team="${k}">Show in checklist</button></article>`;
+  }).join('')+'</div>';
+}
+
+function render(){
+  today=K(new Date());D=days();
+  const v=['checklist','timeline','teams'].includes(location.hash.slice(1))?location.hash.slice(1):'checklist';
+  document.querySelectorAll('.tab').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+v?'page':'false'));
+  document.querySelectorAll('.view').forEach(s=>s.hidden=s.id!=='v-'+v);
+  $('flt').hidden=v==='teams';
+  head();
+  const vis=T.filter(ok);
+  $('count').textContent=vis.length===T.length?'':vis.length+' of '+T.length+' tasks shown';
+  if(v==='checklist')list(vis);else if(v==='timeline')gantt(vis);else teams();
+}
+function commit(){
+  save();
+  const a=document.activeElement&&document.activeElement.id;
+  render();
+  if(a&&$(a)&&document.activeElement!==$(a))$(a).focus({preventScroll:true});
+}
+let mt;function say(m){$('msg').textContent=m;clearTimeout(mt);mt=setTimeout(()=>$('msg').textContent='',5000)}
+
+function csv(){
+  const q=v=>'"'+String(v).replace(/"/g,'""')+'"';
+  const rows=[['ID','Week','Task','Done when','Track','Area','Responsible','Support','From','To','Working days','Status']].concat(
+    T.map(t=>[t.id,t.w,t.t,t.d,TR[t.c],t.a,R[own(t)],supText(t).replace(/^With /,''),K(D[t.f-1]),K(D[t.e-1]),t.e-t.f+1,ST[st(t)][1]]));
+  return rows.map(r=>r.map(q).join(',')).join('\r\n');
+}
+
+function boot(d){
+  const L=load();
+  S=Object.assign(DEF(),L,d&&d.v?d:{});
+  S.fl=Object.assign(DEF().fl,S.fl||{});
+  if(!/^\d{4}-\d\d-\d\d$/.test(S.start||''))S.start=K(new Date());
+  if(!WE[S.we])S.we='fri-sat';
+  if(!Array.isArray(S.hol))S.hol=[];
+  S.done=S.done||{};S.own=S.own||{};
+  $('start').value=S.start;$('we').value=S.we;$('q').value=S.fl.q;$('fTeam').value=S.fl.team;$('fSt').value=S.fl.st;
+  if(framed){$('dl').hidden=true;$('pr').hidden=true}
+  H?.snapshot?.(()=>S);
+  render();
+}
+
+$('ctl').addEventListener('submit',e=>e.preventDefault());
+document.addEventListener('change',e=>{
+  const x=e.target;
+  if(x.id==='start'){if(x.value){S.start=x.value;commit()}}
+  else if(x.id==='we'){S.we=x.value;commit()}
+  else if(x.id==='fTeam'){S.fl.team=x.value;commit()}
+  else if(x.id==='fSt'){S.fl.st=x.value;commit()}
+  else if(x.dataset.done){if(x.checked)S.done[x.dataset.done]=1;else delete S.done[x.dataset.done];commit()}
+  else if(x.dataset.own){const t=T.find(t=>t.id===x.dataset.own);if(x.value===t.o)delete S.own[t.id];else S.own[t.id]=x.value;commit()}
+});
+$('q').addEventListener('input',e=>{S.fl.q=e.target.value;commit()});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.id==='addHol'){const v=$('hol').value;if(v&&!S.hol.includes(v)){S.hol.push(v);S.hol.sort();$('hol').value='';commit()}}
+  else if(b.dataset.rmhol){S.hol=S.hol.filter(h=>h!==b.dataset.rmhol);commit()}
+  else if(b.dataset.trk){const k=b.dataset.trk,on=S.fl.trk.includes(k);S.fl.trk=on?S.fl.trk.filter(x=>x!==k):S.fl.trk.concat(k);if(!S.fl.trk.length)S.fl.trk=['tech','com','lead'];commit()}
+  else if(b.dataset.team){S.fl.team=b.dataset.team;$('fTeam').value=b.dataset.team;save();if(location.hash!=='#checklist')location.hash='checklist';render();const tb=document.querySelector('.tools'),off=getComputedStyle(tb).position==='sticky'?tb.offsetHeight:0;scrollTo({top:$('v-checklist').getBoundingClientRect().top+scrollY-off-8})}
+  else if(b.hasAttribute('data-clear')){S.fl=DEF().fl;$('q').value='';$('fTeam').value='';$('fSt').value='';commit()}
+  else if(b.id==='copy'){try{navigator.clipboard.writeText(csv()).then(()=>say('Copied all '+T.length+' tasks as CSV. Paste into Excel or Google Sheets.'),()=>say('This browser blocked copying.'))}catch(err){say('This browser blocked copying.')}}
+  else if(b.id==='dl'){try{const u=URL.createObjectURL(new Blob(['\ufeff'+csv()],{type:'text/csv'})),a=document.createElement('a');a.href=u;a.download='ecopro-mvp-plan-'+S.start+'.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)}catch(err){say('Download is not available here. Use Copy as CSV.')}}
+  else if(b.id==='pr'){try{print()}catch(err){}}
+  else if(b.id==='reset'){
+    if(armed){S.done={};S.own={};armed=0;b.textContent='Clear ticks';commit();say('Ticks and owner changes cleared.')}
+    else{armed=1;b.textContent='Click again to clear';setTimeout(()=>{armed=0;b.textContent='Clear ticks'},4000)}
+  }
+});
+addEventListener('hashchange',render);
+
+const tip=$('tip');
+function showTip(b,x,y){
+  const t=T.find(t=>t.id===b.dataset.tip),s=st(t),n=t.e-t.f+1;
+  tip.innerHTML=`<b>${t.id} · ${esc(t.t)}</b><span>${R[own(t)]}${supText(t)?' · '+supText(t):''}</span><span>${span(t)} · ${n} working day${n>1?'s':''}</span><span>${ST[s][0]} ${ST[s][1]}</span>`;
+  tip.hidden=false;
+  const r=tip.getBoundingClientRect();
+  tip.style.left=Math.max(8,Math.min(x+14,innerWidth-r.width-8))+'px';
+  tip.style.top=Math.max(8,Math.min(y+14,innerHeight-r.height-8))+'px';
+}
+const g=$('gantt');
+for(const ev of['pointermove','pointerdown'])g.addEventListener(ev,e=>{const b=e.target.closest('.bar');if(b)showTip(b,e.clientX,e.clientY);else tip.hidden=true});
+g.addEventListener('pointerleave',()=>tip.hidden=true);
+g.addEventListener('focusin',e=>{const b=e.target.closest('.bar');if(b){const r=b.getBoundingClientRect();showTip(b,r.left,r.bottom)}});
+g.addEventListener('focusout',()=>tip.hidden=true);
+addEventListener('scroll',()=>tip.hidden=true,{passive:true});
+
+if(H?.ready)H.ready(boot);else boot(H?.data??{});
+}
+</script>
+</body>
+</html>
